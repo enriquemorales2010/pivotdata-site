@@ -38,3 +38,27 @@ themeToggle.addEventListener("click", () => {
     localStorage.setItem("pivotdata-theme", next);
   } catch (e) {}
 });
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+
+function closeLightbox() {
+  lightbox.hidden = true;
+  lightboxImg.setAttribute("src", "");
+}
+
+document.querySelectorAll(".gallery-card").forEach((card) => {
+  card.addEventListener("click", () => {
+    lightboxImg.setAttribute("src", card.getAttribute("data-full"));
+    lightboxImg.setAttribute("alt", card.querySelector("img").getAttribute("alt"));
+    lightbox.hidden = false;
+  });
+});
+
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+lightbox.addEventListener("click", (event) => {
+  if (event.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeLightbox();
+});
