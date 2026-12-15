@@ -1,0 +1,7 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/pivotdat/public_html/
+    - /bin/mkdir -p $DEPLOYPATH/assets/img/powerbi
+    - /bin/cp index.html styles.css script.js $DEPLOYPATH
+    - /bin/cp assets/img/powerbi/* $DEPLOYPATH/assets/img/powerbi/
