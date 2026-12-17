@@ -128,8 +128,18 @@ svg {
   color: var(--text);
 }
 
-.nav-cta {
-  color: var(--accent) !important;
+.nav-links a.nav-cta {
+  background: #d13438;
+  color: #fff !important;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.nav-links a.nav-cta:hover {
+  background: #b32a2e;
+  transform: translateY(-1px);
 }
 
 .nav-toggle {
